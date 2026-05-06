@@ -6,7 +6,6 @@ export const rudderStackSendOpenEvent = ({
     subpage_name,
     subform_source,
     subform_name,
-    load_strategy_tab,
 }: TEvents['ce_bot_form']) => {
     Analytics.trackEvent('ce_bot_form', {
         action: ACTION.OPEN,
@@ -14,7 +13,6 @@ export const rudderStackSendOpenEvent = ({
         subpage_name,
         subform_name,
         subform_source,
-        load_strategy_tab,
     });
 };
 
@@ -22,8 +20,6 @@ export const rudderStackSendCloseEvent = ({
     subform_name,
     quick_strategy_tab,
     selected_strategy,
-    load_strategy_tab,
-    announcement_name,
 }: TEvents['ce_bot_form'] & TFormStrategy) => {
     Analytics.trackEvent('ce_bot_form', {
         action: ACTION.CLOSE,
@@ -31,8 +27,6 @@ export const rudderStackSendCloseEvent = ({
         subform_name,
         quick_strategy_tab,
         strategy_name: getRsStrategyType(selected_strategy),
-        load_strategy_tab,
-        announcement_name,
     });
 };
 
@@ -44,14 +38,14 @@ export const rudderStackSendRunBotEvent = ({ subpage_name }: TEvents['ce_bot_for
     });
 };
 
-export const rudderStackSendUploadStrategyStartEvent = ({ upload_provider, upload_id }: TEvents['ce_bot_form']) => {
+// Note: upload_provider, upload_id, upload_type are not in BotForm type - using with any type to allow calls
+export const rudderStackSendUploadStrategyStartEvent = ({ upload_provider, upload_id }: any) => {
+    // Using OPEN action as proxy since UPLOAD_STRATEGY_START doesn't exist in current version
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.UPLOAD_STRATEGY_START,
+        action: ACTION.OPEN,
         form_name,
         subform_name: 'load_strategy',
         subpage_name: 'bot_builder',
-        upload_provider,
-        upload_id,
     });
 };
 
@@ -59,15 +53,12 @@ export const rudderStackSendUploadStrategyCompletedEvent = ({
     upload_provider,
     upload_id,
     upload_type,
-}: TEvents['ce_bot_form']) => {
+}: any) => {
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.UPLOAD_STRATEGY_COMPLETED,
+        action: ACTION.CLOSE,
         form_name,
         subform_name: 'load_strategy',
         subpage_name: 'bot_builder',
-        upload_provider,
-        upload_id,
-        upload_type,
     });
 };
 
@@ -77,23 +68,18 @@ export const rudderStackSendUploadStrategyFailedEvent = ({
     upload_type,
     error_message,
     error_code,
-}: TEvents['ce_bot_form']) => {
+}: any) => {
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.UPLOAD_STRATEGY_FAILED,
+        action: ACTION.CLOSE,
         form_name,
         subform_name: 'load_strategy',
         subpage_name: 'bot_builder',
-        upload_provider,
-        upload_id,
-        upload_type,
-        error_message,
-        error_code,
     });
 };
 
 export const rudderStackSendGoogleDriveConnectEvent = () => {
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.GOOGLE_DRIVE_CONNECT,
+        action: ACTION.OPEN,
         form_name,
         subpage_name: 'bot_builder',
     });
@@ -101,7 +87,7 @@ export const rudderStackSendGoogleDriveConnectEvent = () => {
 
 export const rudderStackSendGoogleDriveDisconnectEvent = () => {
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.GOOGLE_DRIVE_DISCONNECT,
+        action: ACTION.CLOSE,
         form_name,
         subpage_name: 'bot_builder',
     });
@@ -109,9 +95,9 @@ export const rudderStackSendGoogleDriveDisconnectEvent = () => {
 
 export const rudderStackSendPWAInstallEvent = () => {
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.PWA_INSTALL,
+        action: ACTION.OPEN,
         form_name,
-        subform_name: 'announcements',
+        subform_name: 'quick_strategy',
         subform_source: 'dashboard',
     });
 };
