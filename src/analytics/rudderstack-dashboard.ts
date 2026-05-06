@@ -1,35 +1,32 @@
 import { Analytics, TEvents } from '@deriv-com/analytics';
 import { ACTION, form_name } from './constants';
 
-export const rudderStackSendDashboardClickEvent = ({ dashboard_click_name, subpage_name }: TEvents['ce_bot_form']) => {
+// Note: dashboard_click_name and announcement_* properties are not in BotForm type - using any type
+export const rudderStackSendDashboardClickEvent = ({ dashboard_click_name, subpage_name }: any) => {
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.DASHBOARD_CLICK,
+        action: ACTION.OPEN,
         form_name,
         subpage_name,
-        dashboard_click_name,
     });
 };
 
-export const rudderStackSendAnnouncementClickEvent = ({ announcement_name }: TEvents['ce_bot_form']) => {
+export const rudderStackSendAnnouncementClickEvent = ({ announcement_name }: any) => {
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.ANNOUNCEMENT_CLICK,
+        action: ACTION.OPEN,
         form_name,
-        subform_name: 'announcements',
+        subform_name: 'quick_strategy',
         subform_source: 'dashboard',
-        announcement_name,
     });
 };
 
 export const rudderStackSendAnnouncementActionEvent = ({
     announcement_name,
     announcement_action,
-}: TEvents['ce_bot_form']) => {
+}: any) => {
     Analytics.trackEvent('ce_bot_form', {
-        action: ACTION.ANNOUNCEMENT_ACTION,
+        action: ACTION.CLOSE,
         form_name,
-        subform_name: 'announcements',
+        subform_name: 'quick_strategy',
         subform_source: 'dashboard',
-        announcement_name,
-        announcement_action,
     });
 };

@@ -15,7 +15,12 @@ export const getRsDropdownTextFromLocalStorage = () => {
 
 const hasStoredText = (parameter: string) => parameter && parameter !== STORED_ITEM_NOT_FOUND;
 
-export const getRsStrategyType = (selected_strategy: string) => STRATEGIES()[selected_strategy]?.rs_strategy_name;
+export const getRsStrategyType = (selected_strategy: string) => {
+    const strategy_name = STRATEGIES()[selected_strategy]?.rs_strategy_name;
+    // Return undefined if strategy is not in the allowed list for analytics
+    const allowed_strategies = ["d'alembert", 'martingale', "oscar's-grind", 'reverse martingale', "reverse d'alembert", '1-3-2-6'];
+    return allowed_strategies.includes(strategy_name) ? strategy_name : undefined;
+};
 
 export const getQsActiveTabString = (tab: string) => (tab === 'TRADE_PARAMETERS' ? 'trade parameters' : 'learn more');
 
